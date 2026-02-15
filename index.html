@@ -1,0 +1,105 @@
+html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mot de passe</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8f9fa;
+      padding: 20px;
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .image-container {
+      margin-bottom: 20px;
+    }
+    .image-container img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #333;
+      margin-bottom: 15px;
+    }
+    input {
+      padding: 12px;
+      font-size: 16px;
+      width: 80%;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    .correct { background: #d4edda; color: #155724; }
+    .wrong { background: #f8d7da; color: #721c24; }
+  </style>
+</head>
+<body>
+  <div class="image-container">
+    <img id="imageResult" src="https://via.placeholder.com/600x300/6c757d/ffffff?text=🔒+Entrez+le+mot+de+passe" alt="Image du jeu">
+  </div>
+
+  <h2>Quel est le mot de passe ?</h2>
+  <input type="text" id="reponse" placeholder="Entrez le mot de passe..." autocomplete="off">
+  <button onclick="verifier()">Valider</button>
+  <div id="result"></div>
+
+  <audio id="sonCorrect" src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" preload="auto"></audio>
+  <audio id="sonWrong" src="https://www.soundjay.com/button/sounds/button-13.mp3" preload="auto"></audio>
+
+  <script>
+    const motDePasse = "13022009"; // ← MODIFIEZ CE MOT DE PASSE !
+
+    function verifier() {
+      const reponse = document.getElementById('reponse').value.trim();
+      const resultDiv = document.getElementById('result');
+      const imageResult = document.getElementById('imageResult');
+      const sonCorrect = document.getElementById('sonCorrect');
+      const sonWrong = document.getElementById('sonWrong');
+
+      if (reponse === motDePasse) {
+        resultDiv.textContent = '🎉 Félicitations ! Vous avez trouvé le mot de passe !';
+        resultDiv.className = 'correct';
+        imageResult.src = "https://via.placeholder.com/600x300/28a745/ffffff?text=✅+Bravo+!+Vous+avez+gagné+!";
+        sonCorrect.play().catch(e => console.log("Son bloqué par le navigateur"));
+      } else {
+        resultDiv.textContent = '❌ Zut, dommage, ce n’est pas ça.';
+        resultDiv.className = 'wrong';
+        imageResult.src = "https://via.placeholder.com/600x300/dc3545/ffffff?text=❌+Essaie+encore+!";
+        sonWrong.play().catch(e => console.log("Son bloqué par le navigateur"));
+      }
+
+      setTimeout(() => {
+        document.getElementById('reponse').value = '';
+        resultDiv.textContent = '';
+        resultDiv.className = '';
+        imageResult.src = "https://via.placeholder.com/600x300/6c757d/ffffff?text=🔒+Entrez+le+mot+de+passe";
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
